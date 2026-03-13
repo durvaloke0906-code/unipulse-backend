@@ -30,6 +30,8 @@ app.add_middleware(
 )
 
 # Create tables ONCE
+if not os.path.exists("database.db"):
+    open("database.db", "w").close()
 models.Base.metadata.create_all(bind=engine)
 
 # -------------------- REQUEST MODELS --------------------
